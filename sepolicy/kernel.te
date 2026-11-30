@@ -1,0 +1,19 @@
+allow kernel block_device:dir search;
+
+allow kernel debug_block_device:blk_file rw_file_perms;
+
+allow kernel { tmpfs system_block_device }:blk_file read;
+
+allow kernel sysfs:file { open read };
+
+allow kernel efs_file:dir r_dir_perms;
+allow kernel battery_efs_file:dir r_dir_perms;
+allow kernel battery_efs_file:file r_file_perms;
+allow kernel wifi_efs_file:dir r_dir_perms;
+allow kernel wifi_efs_file:file r_file_perms;
+allow kernel vendor_configs_file:dir r_dir_perms;
+allow kernel vendor_configs_file:file r_file_perms;
+allow kernel vendor_convergence_data_file:dir r_dir_perms;
+allow kernel vendor_convergence_data_file:file r_file_perms;
+allow kernel system_data_file:dir r_dir_perms;
+allow kernel system_data_file:file r_file_perms;

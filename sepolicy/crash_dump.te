@@ -1,0 +1,5 @@
+allow crash_dump {
+    gpu_device
+    hwservicemanager_prop
+    resourcecache_data_file
+}:file r_file_perms;
