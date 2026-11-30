@@ -3,3 +3,4 @@ allow sensors app_efs_file:file { getattr open read write };
 
 allow sensors sysfs:file { open read };
 allow sensors efs_file:dir r_dir_perms;
+dontaudit sensors self:tcp_socket create;
