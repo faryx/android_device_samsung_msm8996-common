@@ -1,0 +1,66 @@
+cc_library_shared {
+    name: "libperipheral_client",
+    vendor: true,
+    compile_multilib: "both",
+    srcs: [
+        "libpmclient/PeripheralManagerClient.cpp",
+        "libpmclient/IPeripheralManager.cpp",
+    ],
+    local_include_dirs: [
+        ".",
+        "inc",
+        "libpmclient",
+        "pm-server",
+    ],
+    cflags: [
+        "-DPER_MGR_SUPPORTED",
+        "-Wno-unused-parameter",
+        "-Wno-unused-variable",
+        "-Wno-sign-compare",
+    ],
+    shared_libs: [
+        "liblog",
+        "libcutils",
+        "libutils",
+        "libbinder",
+        "libmdmdetect_pm_prebuilt",
+    ],
+}
+
+cc_binary {
+    name: "pm-service",
+    vendor: true,
+    compile_multilib: "64",
+    srcs: [
+        "pm-server/PeripheralManagerServer.cpp",
+        "pm-server/Client.cpp",
+        "pm-server/Peripheral.cpp",
+        "subsystem-request/subsystem_request_v01.c",
+    ],
+    local_include_dirs: [
+        ".",
+        "inc",
+        "libpmclient",
+        "pm-server",
+        "subsystem-request",
+    ],
+    cflags: [
+        "-DPER_MGR_SUPPORTED",
+        "-Wno-unused-parameter",
+        "-Wno-unused-variable",
+        "-Wno-sign-compare",
+        "-Wno-missing-field-initializers",
+    ],
+    shared_libs: [
+        "liblog",
+        "libcutils",
+        "libutils",
+        "libbinder",
+        "libmdmdetect_pm_prebuilt",
+        "libqmi_cci_pm_prebuilt",
+        "libqmi_common_so_pm_prebuilt",
+        "libqmi_encdec_pm_prebuilt",
+        "libqmi_csi_pm_prebuilt",
+        "libperipheral_client",
+    ],
+}

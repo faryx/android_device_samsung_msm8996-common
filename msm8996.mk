@@ -367,6 +367,8 @@ PRODUCT_PACKAGES += \
     hostapd \
     wificond \
     libwpa_client \
+    libperipheral_client \
+    pm-service \
     wpa_supplicant \
     wpa_supplicant.conf \
     android.hardware.wifi@1.0 \
