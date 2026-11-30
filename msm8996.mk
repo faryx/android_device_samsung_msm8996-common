@@ -366,6 +366,7 @@ PRODUCT_PACKAGES += \
     macloader \
     hostapd \
     wificond \
+    libwpa_client \
     wpa_supplicant \
     wpa_supplicant.conf \
     android.hardware.wifi@1.0 \

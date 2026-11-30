@@ -113,3 +113,6 @@ wifi.interface=wlan0
 # WFD
 persist.debug.wfd.enable=1
 persist.sys.wfd.virtual=0
+
+# BCM4359 times out on HCI LE_ENERGY_INFO (0xfd59)
+ro.bt.disable_energy_info=true
