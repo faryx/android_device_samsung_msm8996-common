@@ -159,13 +159,11 @@ PRODUCT_PACKAGES += \
     android.hardware.graphics.mapper@2.0-impl-2.1 \
     android.hardware.memtrack@1.0-impl \
     android.hardware.memtrack@1.0-service \
-    vendor.display.config@2.0 \
     copybit.msm8996 \
     gralloc.msm8996 \
     hwcomposer.msm8996 \
     memtrack.msm8996 \
     libdisplayconfig \
-    libdisplayconfig.qti \
     libqdMetaData.system \
     libtinyxml
 
@@ -325,9 +323,7 @@ PRODUCT_PACKAGES += \
 PRODUCT_SOONG_NAMESPACES += \
     $(LOCAL_PATH) \
     hardware/samsung \
-    hardware/qcom-caf/msm8996-R \
-    vendor/qcom/opensource/commonsys/display \
-    vendor/qcom/opensource/commonsys-intf/display \
+    hardware/qcom-caf/msm8996 \
     vendor/samsung/msm8996-common \
     vendor/samsung/hero2qltedcm
 

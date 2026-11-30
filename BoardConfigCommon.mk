@@ -176,8 +176,6 @@ TARGET_SYSTEM_PROP += $(COMMON_PATH)/system.prop
 
 # QCOM
 BOARD_USES_QCOM_HARDWARE := true
-OVERRIDE_QCOM_HARDWARE_VARIANT := msm8996-R
-TARGET_USES_UM_4_9 := true
 
 # Build broken workarounds for legacy Oreo blobs / non-Treble layout
 BUILD_BROKEN_DUP_RULES := true
