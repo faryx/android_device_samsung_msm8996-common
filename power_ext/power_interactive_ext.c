@@ -17,6 +17,7 @@
 #include <errno.h>
 #include <string.h>
 #include <fcntl.h>
+#include <unistd.h>
 
 #define LOG_TAG "PowerHAL_TR_Ext"
 #include <utils/Log.h>
@@ -26,7 +27,7 @@
 #define TSP_POWER "/sys/class/input/input2/enabled"
 #define LCD_POWER "/sys/class/power_supply/battery/lcd"
 
-static void sysfs_write(char *path, char *s) {
+static void sysfs_write(const char *path, const char *s) {
     char buf[80];
     int len;
     int fd = open(path, O_WRONLY);

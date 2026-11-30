@@ -39,9 +39,6 @@ TARGET_USES_64_BIT_BINDER := true
 # APEX (3.18 kernel requires flattened APEX)
 TARGET_FLATTEN_APEX := true
 
-# Non-Treble vendor layout (/system/vendor)
-PRODUCT_VENDOR_MOVE_ENABLED := true
-
 # Dexpreopt
 ifeq ($(HOST_OS),linux)
   ifneq ($(TARGET_BUILD_VARIANT),eng)
@@ -56,7 +53,7 @@ TARGET_NO_BOOTLOADER := true
 
 # Kernel (verified against SC-02H Oreo stock boot.img header)
 BOARD_KERNEL_BASE := 0x80000000
-BOARD_KERNEL_CMDLINE := console=null androidboot.hardware=qcom msm_rtb.filter=0x237 ehci-hcd.park=3 lpm_levels.sleep_disabled=1 rcupdate.rcu_expedited=1 cma=32M@0-0xffffffff androidboot.bootdevice=624000.ufshc
+BOARD_KERNEL_CMDLINE := console=null androidboot.hardware=qcom msm_rtb.filter=0x237 ehci-hcd.park=3 lpm_levels.sleep_disabled=1 rcupdate.rcu_expedited=1 cma=32M@0-0xffffffff androidboot.bootdevice=624000.ufshc androidboot.selinux=permissive
 BOARD_KERNEL_IMAGE_NAME := Image.gz
 BOARD_KERNEL_PAGESIZE := 4096
 BOARD_KERNEL_SEPARATED_DT := true
@@ -68,13 +65,6 @@ TARGET_KERNEL_VERSION := 3.18
 TARGET_KERNEL_SOURCE := kernel/samsung/msm8996
 TARGET_KERNEL_CLANG_COMPILE := false
 TARGET_COMPILE_WITH_MSM_KERNEL := true
-# ArrowOS 10 BoardConfigKernel.mk sets:
-#   1) KERNEL_TOOLCHAIN_PREFIX_arm := arm-linux-androidkernel- (nonexistent; bin only has arm-linux-androideabi-*)
-#   2) HOSTCC := prebuilts/.../x86_64-linux-glibc2.17-4.8/bin/x86_64-linux-gcc paired with -L/usr/lib/x86_64-linux-gnu
-#      (breaks on glibc 2.34+ host with undefined __libc_csu_init/__libc_csu_fini).
-# KERNEL_LD is expanded after both KERNEL_MAKE_FLAGS and KERNEL_CROSS_COMPILE in vendor/arrow/build/tasks/kernel.mk,
-# cleanly overriding both without touching vendor/arrow.
-KERNEL_LD := CROSS_COMPILE_ARM32=$(shell pwd)/prebuilts/gcc/linux-x86/arm/arm-linux-androideabi-4.9/bin/arm-linux-androideabi- HOSTCC=/usr/bin/gcc HOSTCXX=/usr/bin/g++ HOSTCFLAGS="-B/usr/bin -I/usr/include -I/usr/include/x86_64-linux-gnu -L/usr/lib/x86_64-linux-gnu -L/usr/lib64 -Wno-unused-command-line-argument" HOSTCXXFLAGS="-B/usr/bin -Wno-unused-command-line-argument" HOSTLDFLAGS="-B/usr/bin -L/usr/lib/x86_64-linux-gnu -L/usr/lib64"
 TARGET_KERNEL_ADDITIONAL_FLAGS := \
     KBUILD_BUILD_USER=$(BUILD_USERNAME) KBUILD_BUILD_HOST=$(BUILD_HOSTNAME)
 
@@ -111,6 +101,7 @@ USE_DEVICE_SPECIFIC_CAMERA := true
 BOARD_CHARGER_ENABLE_SUSPEND := true
 
 # Display
+TARGET_PROVIDES_LIBLIGHT := true
 NUM_FRAMEBUFFER_SURFACE_BUFFERS := 3
 MAX_VIRTUAL_DISPLAY_DIMENSION := 4096
 TARGET_FORCE_HWC_FOR_VIRTUAL_DISPLAYS := true
@@ -185,6 +176,18 @@ TARGET_SYSTEM_PROP += $(COMMON_PATH)/system.prop
 
 # QCOM
 BOARD_USES_QCOM_HARDWARE := true
+OVERRIDE_QCOM_HARDWARE_VARIANT := msm8996-R
+TARGET_USES_UM_4_9 := true
+
+# Build broken workarounds for legacy Oreo blobs / non-Treble layout
+BUILD_BROKEN_DUP_RULES := true
+BUILD_BROKEN_DUP_SYSPROP := true
+BUILD_BROKEN_ELF_PREBUILT_PRODUCT_COPY_FILES := true
+BUILD_BROKEN_PREBUILT_ELF_FILES := true
+BUILD_BROKEN_INCORRECT_PARTITION_IMAGES := true
+
+# ArrowOS
+TARGET_FACE_UNLOCK_SUPPORTED := false
 
 # Recovery
 TARGET_RECOVERY_FSTAB := $(COMMON_PATH)/rootdir/etc/fstab.qcom
@@ -197,8 +200,8 @@ TARGET_USERIMAGES_USE_F2FS := true
 VENDOR_SECURITY_PATCH := 2018-08-01
 
 # SELinux
-include device/qcom/sepolicy-legacy-um/sepolicy.mk
-BOARD_SEPOLICY_DIRS += $(COMMON_PATH)/sepolicy
+include device/qcom/sepolicy-legacy-um/SEPolicy.mk
+BOARD_VENDOR_SEPOLICY_DIRS += $(COMMON_PATH)/sepolicy
 SELINUX_IGNORE_NEVERALLOWS := true
 
 # Shims

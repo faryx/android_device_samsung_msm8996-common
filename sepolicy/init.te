@@ -24,8 +24,6 @@ allow init node:tcp_socket node_bind;
 
 allow init proc:file setattr;
 
-allow init proc_last_kmsg:file { r_file_perms setattr };
-
 allow init self:netlink_socket { create read bind };
 allow init self:tcp_socket { bind create };
 
