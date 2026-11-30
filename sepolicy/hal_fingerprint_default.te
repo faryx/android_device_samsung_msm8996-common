@@ -32,3 +32,4 @@ allow hal_fingerprint_default fingerprintd_data_file:dir write;
 # Ignore all logging requests
 dontaudit hal_fingerprint_default storage_file:dir search;
 allow hal_fingerprint_default efs_file:dir r_dir_perms;
+get_prop(hal_fingerprint_default, default_prop)

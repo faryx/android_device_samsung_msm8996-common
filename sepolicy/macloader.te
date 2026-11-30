@@ -40,3 +40,4 @@ get_prop(macloader, sec_cnss_diag_prop)
 allow macloader system_data_file:dir { r_dir_perms write add_name remove_name };
 allow macloader system_data_file:file create_file_perms;
 allow macloader sysfs_wlan_fwpath:file rw_file_perms;
+allow macloader system_data_root_file:file { getattr open read write setattr };

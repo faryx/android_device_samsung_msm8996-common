@@ -15,3 +15,9 @@ allow hal_gnss_qti qmuxd_socket:dir rw_dir_perms;
 allow hal_gnss_qti qmuxd_socket:sock_file { create write };
 
 allow hal_gnss_qti sysfs:file { getattr open write read };
+
+# Enforcing fixes (SC-02H ArrowOS 13.1)
+binder_use(hal_gnss_qti)
+allow hal_gnss_qti per_mgr_binder_service:service_manager find;
+get_prop(hal_gnss_qti, radio_prop)
+get_prop(hal_gnss_qti, system_prop)

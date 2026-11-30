@@ -1,2 +1,5 @@
 allow vendor_per_mgr self:capability net_raw;
 allow vendor_per_mgr sysfs:file { open read };
+
+binder_use(vendor_per_mgr)
+allow vendor_per_mgr per_mgr_binder_service:service_manager { add find };

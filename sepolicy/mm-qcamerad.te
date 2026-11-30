@@ -11,3 +11,4 @@ allow mm-qcamerad sysfs:file { open read };
 
 allow mm-qcamerad sec_camera_prop:file { read open getattr };
 allow mm-qcamerad sec_camera_prop:property_service set;
+get_prop(mm-qcamerad, default_prop)

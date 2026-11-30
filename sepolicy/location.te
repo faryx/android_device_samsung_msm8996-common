@@ -2,3 +2,6 @@ allow location csc_prop:file { getattr open read };
 
 allow location sysfs:file { open read };
 get_prop(location, wifi_prop)
+get_prop(location, radio_prop)
+get_prop(location, system_prop)
+allow location sysfs_socinfo_sensitive:file r_file_perms;

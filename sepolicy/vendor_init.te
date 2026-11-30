@@ -28,3 +28,8 @@ set_prop(vendor_init, receiver_error_prop)
 set_prop(vendor_init, vendor_iop_prop)
 set_prop(vendor_init, vendor_members_prop)
 set_prop(vendor_init, vold_prop)
+
+# Enforcing fixes (SC-02H ArrowOS 13.1)
+get_prop(vendor_init, default_prop)
+set_prop(vendor_init, radio_prop)
+set_prop(vendor_init, vendor_qseecomd_prop)
