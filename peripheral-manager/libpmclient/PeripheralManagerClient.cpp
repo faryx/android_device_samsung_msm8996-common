@@ -63,7 +63,6 @@ void pm_client_unlock(PeripheralManagerClient *client) {
 // 'client' reference and 'devName', 'connected' and 'notifier' have to
 // be set to valid values.
 int pm_register_connect(struct PeripheralManagerClient *client, enum pm_event *state) {
-    ProcessState::initWithDriver("/dev/vndbinder");
     sp<IServiceManager> sm = defaultServiceManager();
     int64_t devSate, clientId;
     sp<IBinder> service;
@@ -399,7 +398,6 @@ int pm_client_event_acknowledge(void *clientId, enum pm_event event) {
    Return 0 on success or -1 on error
  */
 int pm_service_shutdown(void) {
-    ProcessState::initWithDriver("/dev/vndbinder");
     sp<IServiceManager> sm = defaultServiceManager();
     sp<ServerQuitNotifier> quitNotifier;
     sp<IPeripheralManager> pmInterface;

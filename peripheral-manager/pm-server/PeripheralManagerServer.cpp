@@ -780,7 +780,6 @@ int main(int argc, char **argv) {
         return -1;
     }
 
-    ProcessState::initWithDriver("/dev/vndbinder");
     sm = defaultServiceManager();
     // Register our service
     status = sm->addService(String16("vendor.qcom.PeripheralManager"), pmService);
